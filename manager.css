@@ -1,0 +1,544 @@
+/* Page integration. The catalog keeps FunPay's columns, layout, spacing and type metrics. */
+#fm23-link {
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+#fm23-link svg {
+  height: 18px;
+  width: 18px;
+  stroke: currentColor;
+}
+#fm23-link[aria-current] {
+  color: var(--fm23-accent) !important;
+}
+#fm23-workspace {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483646;
+}
+#fm23-workspace[hidden] {
+  display: none !important;
+}
+html.fm23-open {
+  overflow: hidden !important;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  #fm23-link span {
+    display: none;
+  }
+}
+html.fm23-theme {
+  --f-line: rgb(214 232 255/0.14);
+  --f-muted: color-mix(in srgb, var(--fm23-text) 74%, var(--fm23-bg));
+  --f-glass: color-mix(in srgb, var(--fm23-panel) calc(var(--fm23-alpha) * 100%), transparent);
+  --f-hov: color-mix(in srgb, var(--fm23-panel) 84%, var(--fm23-accent));
+  color-scheme: dark;
+  background:
+    linear-gradient(rgb(4 8 18 / var(--fm23-shade)), rgb(4 8 18 / var(--fm23-shade))),
+    var(--fm23-wall) center/cover fixed var(--fm23-bg) !important;
+  scrollbar-color: var(--fm23-panel) var(--fm23-bg);
+  isolation: isolate;
+}
+.fm23-theme
+  :is(
+    body,
+    .wrapper,
+    .wrapper-content,
+    #content-body,
+    #content,
+    .content-promo,
+    .promo-game-list,
+    .promo-games,
+    .promo-abc,
+    .promo-game-list-header,
+    .nav-abc,
+    #header,
+    .wrapper-footer,
+    .navbar .container-fluid,
+    .panel-heading,
+    .panel-body,
+    .chat-full,
+    .chat-list,
+    .chat-content,
+    .chat-messages,
+    .content-users .bg-light-color,
+    .content-users .profile-container,
+    .showcase-filters,
+    .lot-field-range-box,
+    .lot-field-radio-box
+  ) {
+  background-color: transparent !important;
+  color: var(--fm23-text) !important;
+}
+.fm23-theme body {
+  background-image: none !important;
+}
+.fm23-theme .navbar {
+  background-color: color-mix(in srgb, var(--fm23-bg) 95%, transparent) !important;
+  border-color: var(--f-line) !important;
+}
+.fm23-theme .navbar-brand img {
+  filter: brightness(0) invert(1);
+}
+.fm23-theme
+  :is(
+    .navbar .nav > li > a,
+    .navbar .btn-link,
+    .navbar .navbar-brand,
+    .dropdown-menu > li > a,
+    .dropdown-menu .text,
+    .popover-title,
+    .popover-content,
+    .modal-title,
+    .modal-header .close,
+    .modal-body label,
+    .dropdown-menu .dropdown-header,
+    .dropdown-menu .text-bold
+  ) {
+  color: var(--fm23-text) !important;
+  text-shadow: none;
+}
+.fm23-theme
+  :is(
+    .navbar .nav > li:is(.open, .active) > a,
+    .navbar .nav > li > a:hover,
+    .dropdown-menu > li > a:is(:hover, :focus),
+    .dropdown-menu > .active > a,
+    .dropdown-menu .selected > a,
+    .contact-item:is(:hover, .active),
+    .tc .tc-item:is(.active, :hover),
+    .list-group-item:is(.active, :hover),
+    .promo-game-item:hover,
+    .showcase .btn-default:hover
+  ) {
+  background-color: var(--f-hov) !important;
+}
+.fm23-theme
+  :is(
+    .promo-game-item,
+    .panel,
+    .well,
+    .list-group-item,
+    .tc,
+    .chat,
+    .chat-header,
+    .chat-form,
+    .chat-contacts,
+    .chat-detail,
+    .chat-message-container,
+    .chat-full-header,
+    .chat-profile-container,
+    .offer,
+    .content-users .review-container,
+    .content-lots-offer .param-list,
+    .counter-list .counter-item
+  ) {
+  background-color: var(--f-glass) !important;
+  color: var(--fm23-text) !important;
+  border-color: var(--f-line) !important;
+}
+.fm23-theme .promo-game-item {
+  border-radius: 6px;
+}
+.fm23-theme
+  :is(
+    .promo-game-list-title,
+    .game-title a,
+    .nav-abc a,
+    .promo-game-item .list-inline a,
+    .chat-msg-author-link,
+    .contact-item-message,
+    .media-user-name,
+    .media-user-name a,
+    .chat-not-selected-info,
+    .chat-msg-text,
+    .review-item-text,
+    .review-item-user,
+    .review-item-user a,
+    .rating-full-count a,
+    .param-item a,
+    .profile-container,
+    .offer-list-title,
+    .offer-list-title a,
+    .payment-title,
+    .counter-value,
+    .counter-param,
+    .tc-item,
+    .tc-price,
+    .tc-amount,
+    .tc-order,
+    .tc-desc-text,
+    .tc-date-time,
+    .tc-status
+  ) {
+  color: var(--fm23-text) !important;
+}
+.fm23-theme
+  :is(
+    .promo-game-item a:hover,
+    .nav-abc a:hover,
+    .chat-msg-author-link:hover,
+    .tc .tc-order,
+    .tc-item .media-user-name a,
+    .chat-empty a,
+    .profile-header a:not(.btn),
+    .banner-cookie-consent a:not(.btn),
+    .modal-cookie-consent a:not(.btn),
+    .content-with-cd .block-info a
+  ) {
+  color: var(--fm23-accent) !important;
+}
+.fm23-theme
+  :is(
+    .modal-content,
+    .dropdown-menu,
+    .popover,
+    .banner-cookie-consent,
+    .chat-message-list-date,
+    .tc .tc-header,
+    .modal-header,
+    .modal-footer,
+    .panel-footer,
+    .input-group-addon,
+    .popover-title,
+    .dropdown-menu .divider,
+    .dropdown-menu .dropdown-divider
+  ) {
+  background-color: var(--fm23-bg) !important;
+  color: var(--fm23-text) !important;
+  border-color: var(--f-line) !important;
+}
+.fm23-theme
+  :is(
+    .panel,
+    .modal-content,
+    .dropdown-menu,
+    .chat,
+    .well,
+    .contact-item,
+    .tc-finance,
+    .tc.orders-table,
+    .content-users .review-container
+  ) {
+  border-radius: 10px;
+}
+.fm23-theme :is(.modal-content, .dropdown-menu, .popover) {
+  box-shadow: 0 12px 24px #0004;
+}
+.fm23-theme :is(.content-with-cd-wide, #content.fpm-rules) {
+  background-color: color-mix(in srgb, var(--fm23-panel) 94%, transparent) !important;
+  color: var(--fm23-text) !important;
+  border-color: var(--f-line) !important;
+}
+.fm23-theme
+  :is(
+    .tc .tc-item,
+    .table,
+    .table td,
+    .table th,
+    .chat-msg,
+    .chat-message,
+    .chat-message-list,
+    .chat-msg-item,
+    .chat-msg-body,
+    .chat-empty,
+    .fpm-rules td,
+    .fpm-rules th
+  ) {
+  background-color: transparent !important;
+  border-color: var(--f-line) !important;
+  color: var(--fm23-text) !important;
+}
+.fm23-theme
+  :is(
+    .tc .tc-header > div,
+    .tc .tc-item > div,
+    .tc-selling-divider,
+    .wrapper-footer,
+    .footer-container,
+    .page-header,
+    .panel-heading,
+    .chat-detail-list,
+    .contact-item,
+    .navbar .nav > li,
+    .navbar .nav > li > a,
+    .navbar-collapse,
+    .navbar-toggle,
+    .review-item,
+    .offer-tc-container,
+    .rating-progress,
+    .filter-container,
+    .form-control-box i,
+    .order-detail,
+    .lot-fields,
+    .lot-field,
+    .form-group
+  ) {
+  border-color: var(--f-line) !important;
+}
+.fm23-theme
+  :is(#content, .modal-content, .chat, .panel)
+  :is(h1, h2, h3, h4, h5, label):not(.btn, .text-success, .text-warning, .text-danger) {
+  color: var(--fm23-text) !important;
+}
+.fm23-theme
+  :is(#content, .modal-content, .chat, .panel, .wrapper-footer)
+  :is(
+    .text-muted,
+    .text-gray,
+    .chat-msg-time,
+    .chat-msg-date,
+    .chat-msg-meta,
+    .tc-date-left,
+    .media-user-info,
+    .contact-item-time,
+    .review-item-date,
+    .review-item-detail,
+    .review-item-order,
+    .chat-promo-desc,
+    .block-info,
+    .wrapper-footer a
+  ) {
+  color: var(--f-muted) !important;
+}
+.fm23-theme
+  :is(
+    .form-control,
+    .form-control-box,
+    .chat-form textarea,
+    .bootstrap-select .dropdown-toggle,
+    .form-control option
+  ) {
+  background-color: var(--fm23-bg) !important;
+  color: var(--fm23-text) !important;
+  border-color: var(--f-line) !important;
+}
+.fm23-theme .form-control::placeholder {
+  color: var(--f-muted) !important;
+}
+.fm23-theme :is(.btn-default, .btn-secondary, .btn-gray, .btn-dark) {
+  background-color: var(--fm23-panel) !important;
+  color: var(--fm23-text) !important;
+  border-color: var(--f-line) !important;
+}
+.fm23-theme
+  :is(
+    .btn-primary,
+    .btn-success,
+    .counter-list .counter-item:is(.active, :hover),
+    .lot-field-radio-box .btn.active
+  ) {
+  background-color: var(--fm23-accent) !important;
+  color: var(--fm23-bg) !important;
+  border-color: transparent !important;
+}
+.fm23-theme .counter-list .counter-item .inside {
+  background-color: transparent !important;
+}
+.fm23-theme .counter-list .counter-item:is(.active, :hover) :is(.counter-param, .counter-value, .inside) {
+  color: var(--fm23-bg) !important;
+}
+.fm23-theme .bootstrap-select .filter-option {
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+.fm23-theme :is(.orders-filter, .showcase-filters, .modal-body, .chat-form) .form-control:focus {
+  border-color: var(--fm23-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fm23-accent) 14%, transparent) !important;
+}
+.fm23-theme .chat-contacts .contact-item.active {
+  box-shadow: inset 3px 0 var(--fm23-accent);
+}
+.fm23-theme :is(.chat-message-list, .chat-detail-list, .contact-list, .dropdown-menu, .modal-body, .tc) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fm23-accent) var(--fm23-bg);
+}
+.fm23-theme :is(.text-success, .transaction-status-complete, .tc-item.success .tc-status) {
+  color: #91edbb !important;
+}
+.fm23-theme :is(.text-warning, .transaction-status-waiting, .tc-item.info .tc-status) {
+  color: #ffda8b !important;
+}
+.fm23-theme :is(.text-danger, .transaction-status-cancel, .tc-item.warning .tc-status) {
+  color: #ffafb3 !important;
+}
+.fm23-theme .tc-price {
+  font-variant-numeric: tabular-nums;
+}
+.fm23-theme .profile-cover-img {
+  background-position: center 65%;
+  background-size: cover;
+}
+.fm23-theme .profile-cover-container {
+  box-shadow: inset 0 -40px 40px #0003;
+}
+.fm23-theme .rating-progress {
+  background-color: var(--f-line) !important;
+}
+.fm23-theme .rating-progress > div {
+  background-color: #ffc671 !important;
+}
+.fm23-theme .cd-container .cd .spacer {
+  background-color: var(--fm23-panel) !important;
+}
+.fm23-hide-balance
+  .navbar
+  :is(
+    a[href*='/account/balance'] .badge,
+    a[href*='/account/balance'] .label,
+    .badge-balance,
+    .balance-amount
+  ) {
+  visibility: hidden !important;
+}
+.fm23-compact :is(.tc .tc-item > div:not(.tc-input), .list-group-item, .chat-contacts .contact-item) {
+  padding-block: 6px !important;
+}
+#fpm-live-canvas,
+#fpm-live-fade,
+#fpm-private-wall {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+  display: block !important;
+}
+#fpm-private-wall {
+  z-index: -2 !important;
+}
+#fpm-live-fade {
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.55s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fm23-theme
+    :is(.tc-item, .contact-item, .navbar .nav > li > a, .dropdown-menu > li > a, .orders-filter .btn) {
+    transition:
+      background-color 0.14s,
+      color 0.14s,
+      border-color 0.14s;
+  }
+}
+/* Reserve the original graphic's desktop footprint for the site's independent social links. */
+.cd-container.fpm-promo-side > .fpm-lottery-hidden {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.cd-container.fpm-promo-side {
+  pointer-events: none;
+}
+.cd-container.fpm-promo-side > :not(.fpm-lottery-hidden) {
+  pointer-events: auto;
+}
+@media (min-width: 768px) {
+  .cd-container.fpm-promo-side > .fpm-lottery-card {
+    width: fit-content;
+    display: flex;
+    position: relative;
+    z-index: 101;
+    box-sizing: border-box;
+    height: 40px;
+    margin-bottom: -40px;
+  }
+}
+.fpm-lottery-card {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  background: var(--fm23-panel, #17283b);
+  color: var(--fm23-accent, #b2dafa) !important;
+}
+@media (max-width: 767px) {
+  .cd-container.fpm-promo-side > .fpm-lottery-hidden {
+    display: none !important;
+  }
+  .cd-container.fpm-promo-side {
+    padding: 0 15px 16px;
+  }
+  .cd-container.fpm-promo-side > .social-statistic-list-xs {
+    margin-block: 8px;
+    top: auto;
+  }
+}
+
+#fpm-stats-unavailable {
+  font: 14px/1.5 system-ui;
+  color: var(--fm23-text, #fff);
+  background: var(--fm23-panel, #1b293b);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-block: 12px;
+}
+
+/* Optional site decorations. Keep real product images and native navigation intact. */
+html.fpm31-hide-art .corner-cd-container,
+html.fpm31-hide-art .corner-cd {display:none!important}
+html.fpm31-hide-art .content-with-cd {margin-right:0!important}
+html.fpm31-hide-social .promo-cd .social-statistic-list,
+html.fpm31-hide-social .content-promo .social-statistic-list {display:none!important}
+
+/* Chat typography and message spacing. */
+.fm23-theme .chat-message-list,
+.fm23-theme .chat-empty {padding-inline:clamp(12px,2vw,24px)!important}
+.fm23-theme .chat-msg-item {margin-bottom:12px!important}
+.fm23-theme .chat-msg-body {padding-inline:4px;line-height:1.5}
+.fm23-theme .chat-msg-text {line-height:1.5;overflow-wrap:anywhere}
+.fm23-theme .chat-msg-date {color:var(--f-muted)!important}
+.fm23-theme .chat-message-list-date {background:transparent!important;border:0!important}
+.fm23-theme .chat-message-list-date::before {background:var(--f-line)!important}
+.fm23-theme .chat-message-list-date .inside {
+  background:var(--fm23-panel)!important;color:var(--f-muted)!important;
+  border:1px solid var(--f-line);border-radius:20px;padding:3px 12px
+}
+.fm23-theme .chat ::selection {background:var(--fm23-accent);color:var(--fm23-bg)}
+.fm23-theme .chat :is(.chat-msg-alert,.chat-msg-body .alert,.chat-msg-item .alert,.chat-msg-item .alert-info) {
+  background:var(--fm23-panel)!important;color:var(--fm23-text)!important;
+  border-color:var(--f-line)!important;border-radius:10px
+}
+.fm23-theme .chat-form-input .form-control {padding-left:12px!important}
+.fm23-theme .chat-form-attach svg,
+.fm23-theme .chat-form-btn svg {width:18px!important;height:18px!important}
+.fm23-theme .chat-form-btn .btn-round {font-size:18px!important}
+.fm23-theme .chat-form-attach {padding-right:5px!important}
+.fm23-theme .chat-form-btn {display:flex;align-items:center;gap:5px}
+.fm23-theme .chat-form .fpm-reply-picker {margin-inline:3px}
+@media (max-width:600px) {
+  .fm23-theme .chat-message-list,.fm23-theme .chat-empty {padding-inline:12px!important}
+}
+/* Give site notices and the game category controls readable surfaces. */
+.fm23-theme :is(.content-lots-node .alert,.content-lots-node .alert-info,
+  .content-lots-node .list-group-item,.content-lots-node .chat-promo,
+  .content-lots-node .chat-promo-desc,.content-lots-node .chat-promo-title) {
+  background-color:var(--fm23-panel)!important;color:var(--fm23-text)!important;
+  border-color:var(--f-line)!important
+}
+.fm23-theme .counter-list .counter-item {border:1px solid var(--f-line);border-radius:12px}
+.fm23-theme .counter-list .counter-item .inside {padding:9px 13px}
+.fm23-theme .navbar .nav>li>a {border-radius:9px}
+.fm23-theme .navbar .nav>li.active>a,
+.fm23-theme .navbar .nav>li.open>a {background:var(--f-hov)!important}
+.fm23-theme #fm23-link {color:var(--fm23-accent)!important}
+/* Category hero artwork is a separate FunPay circular image on many game pages. */
+html.fpm31-hide-art .promo-cd:has(.content-with-cd) > .cd-container > .cd,
+html.fpm31-hide-art .promo-cd:has(.content-with-cd) > .cd-container > .cd-satellite {
+  display:none!important;
+}
+
+/* Translucent surfaces behind catalog text. Keep text fully opaque. */
+.fm23-theme .promo-game-list .promo-game-item {
+  background-color: color-mix(in srgb, var(--fm23-panel) 65%, transparent) !important;
+}
+.fm23-theme .promo-game-list .promo-game-item:hover {
+  background-color: color-mix(in srgb, var(--fm23-panel) 82%, transparent) !important;
+}
